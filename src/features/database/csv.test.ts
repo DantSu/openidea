@@ -154,5 +154,8 @@ describe("row and column edits", () => {
     expect(apply(text, csvMoveColumns(text, ",", [1, 2, 0])).split("\n")[0]).toBe("b,c,a");
     expect(apply("a,b\r\n1,2\r\n", csvMoveColumns("a,b\r\n1,2\r\n", ",", [1, 0]))).toBe("b,a\r\n2,1\r\n");
     expect(apply('"x,y"\t"q""z"\n', csvMoveColumns('"x,y"\t"q""z"\n', "\t", [1, 0]))).toBe('"q""z"\t"x,y"\n');
+    // BOM, blank lines and trailing-newline state are preserved.
+    expect(apply("\ufeffa,b\n1,2\n", csvMoveColumns("\ufeffa,b\n1,2\n", ",", [1, 0]))).toBe("\ufeffb,a\n2,1\n");
+    expect(apply("a,b\n1,2\n\n3,4", csvMoveColumns("a,b\n1,2\n\n3,4", ",", [1, 0]))).toBe("b,a\n2,1\n\n4,3");
   });
 });

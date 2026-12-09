@@ -63,6 +63,11 @@
   width: 2px;
   background: var(--accent);
 }
+/* When the dragged column moves rightward (from < to), it lands after the target, not before it. */
+.headerDropAfter::before {
+  left: auto;
+  right: 0;
+}
 
 .sortable:hover {
   background: var(--bg-hover);

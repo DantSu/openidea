@@ -266,9 +266,14 @@ export function csvDeleteColumns(text: string, delimiter: string, cols: readonly
  * the new order, quoted fields kept intact; blank lines, line breaks and a byte-order mark stay.
  */
 export function csvMoveColumns(text: string, delimiter: string, order: readonly number[]): Change[] {
-  return csvRecords(text, delimiter).map(({ fields }) => ({
-    from: fields[0]!.from,
-    to: fields.at(-1)!.to,
-    insert: order.map((c) => (fields[c] ? text.slice(fields[c].from, fields[c].to) : "")).join(delimiter),
+  return csvRecords(text, delimiter).map((record) => ({
+    from: record.fields[0]?.from ?? 0,
+    to: record.fields.at(-1)?.to ?? 0,
+    insert: order
+      .map((c) => {
+        const field = record.fields[c];
+        return field ? text.slice(field.from, field.to) : "";
+      })
+      .join(delimiter),
   }));
 }

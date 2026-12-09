@@ -169,6 +169,12 @@ describe("database grid", () => {
     });
     expect(onSort).toHaveBeenCalledWith("a", false);
   });
+  it("sorts the column on click when the grid is not movable", () => {
+    const onSort = vi.fn();
+    render(<Grid columns={[{ name: "a", type: "text" }]} rowCount={1} value={() => "x"} onSort={onSort} />);
+    fireEvent.click(screen.getByRole("columnheader"));
+    expect(onSort).toHaveBeenCalledWith("a", false);
+  });
   it("leaves the header non-draggable when the caller cannot reorder columns", () => {
     render(<Grid columns={[{ name: "a", type: "text" }]} rowCount={1} value={() => "x"} />);
     const onMoveColumn = vi.fn();

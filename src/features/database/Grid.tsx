@@ -861,7 +861,7 @@ export function Grid(props: GridProps) {
                 onMouseDown={(e) => startHeaderDrag(e, ci)}
                 onClick={(e) => {
                   e.stopPropagation();
-                  // A movable header sorts when it is released where it was pressed.
+                  // When the grid is not movable, startHeaderDrag does nothing — sort here.
                   if (!movable) onSort?.(c.name, e.shiftKey);
                 }}
                 className={clsx(
@@ -869,6 +869,7 @@ export function Grid(props: GridProps) {
                   onSort && styles.sortable,
                   heldCol === ci && styles.headerDrag,
                   dropCol === ci && heldCol !== ci && styles.headerDrop,
+                  dropCol === ci && heldCol !== null && heldCol < ci && styles.headerDropAfter,
                 )}
                 title={
                   `${c.name}: ${c.type}` +
